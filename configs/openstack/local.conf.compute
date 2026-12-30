@@ -1,0 +1,32 @@
+[[local|localrc]]
+# Cho phep cai dat DevStack Caracal tren Ubuntu 22.04 LTS (Jammy)
+FORCE=yes
+OPENSTACK_BRANCH=unmaintained/2024.1
+
+# Dinh danh chassis OVN/OVS cho Node 2 (Compute)
+SYSTEM_ID=compute1
+OVN_SYSTEM_ID=compute1
+
+# Dia chi IP quan tri cua Node 2 (Compute)
+HOST_IP=192.168.1.108
+
+# Dia chi IP cua Node 1 (Controller)
+SERVICE_HOST=192.168.1.111
+MYSQL_HOST=$SERVICE_HOST
+RABBIT_HOST=$SERVICE_HOST
+GLANCE_HOSTPORT=$SERVICE_HOST:9292
+
+# Ket noi OVN Southbound DB ve Node Controller
+OVN_SB_REMOTE=tcp:$SERVICE_HOST:6642
+
+# Mat khau he thong (da an - phai khop voi Node Controller)
+ADMIN_PASSWORD=YOUR_PASSWORD
+DATABASE_PASSWORD=$ADMIN_PASSWORD
+RABBIT_PASSWORD=$ADMIN_PASSWORD
+SERVICE_PASSWORD=$ADMIN_PASSWORD
+
+# Bat che do da node (Multi-node)
+MULTI_HOST=1
+
+# Chi bat cac dich vu tinh toan Nova, Placement client va mang ao OVN
+ENABLED_SERVICES=n-cpu,placement-client,ovn-controller,ovs-vswitchd,ovsdb-server

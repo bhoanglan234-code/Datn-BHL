@@ -1,0 +1,10 @@
+# Thu vien chay tren Node 1 (Controller - Ubuntu 22.04, Python 3.10)
+numpy>=1.24.0
+pandas>=2.0.0
+requests>=2.31.0
+openstacksdk>=2.0.0
+tensorflow>=2.15.0
+matplotlib>=3.8.0
+
+# Luu y: Tren VM1 va VM2 (sinh tai phan tan), cai dat rieng PyTorch ban CPU:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu

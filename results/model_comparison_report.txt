@@ -1,0 +1,24 @@
+========================================================================
+BAO CAO DANH GIA MO HINH LSTM (+6s) VS. BASELINE TREN TAP TEST DOC LAP
+========================================================================
+Train files (6): ['train_01_ramp_slow.csv', 'train_02_ramp_fast.csv', 'train_03_step.csv', 'train_04_steady_burst.csv', 'train_05_ramp_heavy.csv', 'train_06_short_spikes.csv']
+Val files   (2): ['val_01_step.csv', 'val_02_ramp_fast.csv']
+Test files  (3): ['test_01_ramp_unseen.csv', 'test_02_step_unseen.csv', 'test_03_burst_ramp.csv']
+So cua so   : Train=495 | Val=170 | Test=275
+Cau hinh    : Window=8 (16s) | Horizon=3 (+6s) | Best Epoch=59
+Model saved : models/lstm_proactive_v2.keras (4,897 params)
+
+--- 1. KET QUA TREN TOAN BO TAP TEST ---
+Mo hinh              | MAE (Mbps) | RMSE (Mbps) |       R2 |   Prec |    Rec |     F1
+------------------------------------------------------------------------------
+LSTM (+6s)           |      73.28 |      112.07 |   0.7792 |  0.820 |  0.901 |  0.858
+Persistence          |      69.76 |      132.87 |   0.6896 |  0.865 |  0.865 |  0.865
+Moving Avg (MA-8)    |     137.65 |      211.44 |   0.2140 |  0.750 |  0.757 |  0.753
+
+--- 2. KET QUA RIENG TREN GIAI DOAN CO TAI (>10 Mbps) ---
+Mo hinh              | MAE (Mbps) | RMSE (Mbps) |       R2 |   Prec |    Rec |     F1
+------------------------------------------------------------------------------
+LSTM (+6s)           |      73.19 |      116.74 |   0.6462 |  0.820 |  0.901 |  0.858
+Persistence          |      83.05 |      144.98 |   0.4545 |  0.865 |  0.865 |  0.865
+Moving Avg (MA-8)    |     144.95 |      218.64 |  -0.2407 |  0.757 |  0.757 |  0.757
+========================================================================

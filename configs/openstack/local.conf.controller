@@ -1,0 +1,23 @@
+[[local|localrc]]
+# Cho phep cai dat DevStack Caracal tren Ubuntu 22.04 LTS (Jammy)
+FORCE=yes
+OPENSTACK_BRANCH=unmaintained/2024.1
+
+# Dia chi IP quan tri cua Node 1 (Controller + Compute)
+HOST_IP=192.168.1.111
+
+# Mat khau he thong (da an - thay bang mat khau cua ban khi trien khai)
+ADMIN_PASSWORD=YOUR_PASSWORD
+DATABASE_PASSWORD=$ADMIN_PASSWORD
+RABBIT_PASSWORD=$ADMIN_PASSWORD
+SERVICE_PASSWORD=$ADMIN_PASSWORD
+
+# Bat che do da node (Multi-node)
+MULTI_HOST=1
+
+# Bat dich vu Neutron QoS (neu dung lai tu dau bang stack.sh)
+enable_service q-qos
+
+# Tat cac dich vu khong su dung de tiet kiem RAM
+disable_service cinder c-sch c-api c-vol
+disable_service tempest

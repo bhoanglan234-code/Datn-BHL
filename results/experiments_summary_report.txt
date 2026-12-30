@@ -1,0 +1,15 @@
+================================================================================
+BAO CAO THONG KE THUC NGHIEM DOI CHUNG 3 KICH BAN (CHAY LAP LAI)
+================================================================================
+Kich ban                  | So lan |    Dinh (Mbps) |      TB Co tai |  TG >450M (s) | Sau QoS (Mbps)
+--------------------------------------------------------------------------------------------------
+1. Khong QoS (Mac dinh)   |      3 |  535.3+/-53.5 |  382.9+/-15.3 |   29.3+/- 5.0 |  382.9+/-15.3
+2. QoS co dinh 100 Mbps   |      3 |  110.1+/- 6.1 |   93.2+/- 1.7 |    0.0+/- 0.0 |   93.2+/- 1.7
+3. LSTM + QoS tu dong     |      3 |  344.1+/-16.5 |  145.2+/-12.4 |    0.0+/- 0.0 |  104.0+/- 1.9
+
+--- CHI TIET TIMELINE & DO TRE KICH BAN LSTM + QOS TU DONG ---
+Lan #1: Trigger tai t=56.05s (Cur=332.82 Mbps -> AI=473.37 Mbps) | API=1.25s | End-to-End=13.87s | Dinh=367.43 Mbps
+Lan #2: Trigger tai t=44.04s (Cur=332.05 Mbps -> AI=468.74 Mbps) | API=0.75s | End-to-End=11.90s | Dinh=332.05 Mbps
+Lan #3: Trigger tai t=40.04s (Cur=330.38 Mbps -> AI=477.12 Mbps) | API=0.41s | End-to-End=12.01s | Dinh=332.78 Mbps
+Trung binh: Inference = 26.04 ms | Neutron API = 0.80s | End-to-End = 12.59s
+================================================================================
